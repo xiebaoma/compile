@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address CMakeFiles/Compilerlab1.dir/compilelab1.cpp.o -o Compilerlab1

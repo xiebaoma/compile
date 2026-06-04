@@ -1,0 +1,3 @@
+/Users/xiebaoma/Desktop/myfile/compile/shiyan2/build/CMakeFiles/Compilerlab4.dir
+/Users/xiebaoma/Desktop/myfile/compile/shiyan2/build/CMakeFiles/edit_cache.dir
+/Users/xiebaoma/Desktop/myfile/compile/shiyan2/build/CMakeFiles/rebuild_cache.dir
