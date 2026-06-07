@@ -261,6 +261,9 @@ private:
                 expect(TokenType::RParen);
             }
         }
+        if (accept(TokenType::Semicolon)) {
+            return;
+        }
 
         scopes.clear();
         loops.clear();
