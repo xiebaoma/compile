@@ -1,1 +1,0 @@
-/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/Compilerlab4.dir/compilelab2.cpp.o -o Compilerlab4

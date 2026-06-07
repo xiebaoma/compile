@@ -251,11 +251,15 @@ private:
         expect(TokenType::LParen);
         vector<string> params;
         if (!accept(TokenType::RParen)) {
-            do {
-                expect(TokenType::KwInt);
-                params.push_back(expectIdentifier());
-            } while (accept(TokenType::Comma));
-            expect(TokenType::RParen);
+            if (accept(TokenType::KwVoid)) {
+                expect(TokenType::RParen);
+            } else {
+                do {
+                    expect(TokenType::KwInt);
+                    params.push_back(expectIdentifier());
+                } while (accept(TokenType::Comma));
+                expect(TokenType::RParen);
+            }
         }
 
         scopes.clear();
