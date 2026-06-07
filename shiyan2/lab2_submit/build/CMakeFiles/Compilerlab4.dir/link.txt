@@ -1,0 +1,1 @@
+/bin/c++ CMakeFiles/Compilerlab4.dir/compilelab2.cpp.o -o Compilerlab4 

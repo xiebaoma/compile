@@ -297,6 +297,9 @@ private:
     }
 
     void parseStatement() {
+        if (accept(TokenType::Semicolon)) {
+            return;
+        }
         if (current.type == TokenType::KwInt) {
             parseDeclaration();
         } else if (current.type == TokenType::KwReturn) {
@@ -337,6 +340,11 @@ private:
 
     void parseReturn() {
         expect(TokenType::KwReturn);
+        if (accept(TokenType::Semicolon)) {
+            emit("mov eax, 0");
+            emit("jmp " + currentFunctionEnd);
+            return;
+        }
         parseExpression();
         expect(TokenType::Semicolon);
         emit("jmp " + currentFunctionEnd);
@@ -351,11 +359,11 @@ private:
         string endLabel = newLabel("if_end");
         emit("cmp eax, 0");
         emit("je " + elseLabel);
-        parseBlock(true);
+        parseStatement();
         if (accept(TokenType::KwElse)) {
             emit("jmp " + endLabel);
             emit(elseLabel + ":");
-            parseBlock(true);
+            parseStatement();
             emit(endLabel + ":");
         } else {
             emit(elseLabel + ":");
@@ -373,7 +381,7 @@ private:
         expect(TokenType::RParen);
         emit("cmp eax, 0");
         emit("je " + endLabel);
-        parseBlock(true);
+        parseStatement();
         emit("jmp " + condLabel);
         emit(endLabel + ":");
         loops.pop_back();
