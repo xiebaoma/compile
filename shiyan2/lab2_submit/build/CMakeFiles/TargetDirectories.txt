@@ -1,3 +1,0 @@
-/home/xiebaoma.xbm/compile/shiyan2/lab2_submit/build/CMakeFiles/Compilerlab4.dir
-/home/xiebaoma.xbm/compile/shiyan2/lab2_submit/build/CMakeFiles/edit_cache.dir
-/home/xiebaoma.xbm/compile/shiyan2/lab2_submit/build/CMakeFiles/rebuild_cache.dir
